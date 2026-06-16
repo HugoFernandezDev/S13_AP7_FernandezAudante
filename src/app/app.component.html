@@ -1,0 +1,84 @@
+<header class="app-header">
+  <div class="container header-container">
+    <a routerLink="/home" class="logo" (click)="closeMobileMenu()">
+      <span class="logo-icon">✈️</span>
+      <span class="logo-text text-gradient">Viajes</span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a routerLink="/home" routerLinkActive="active" class="nav-link">Inicio</a>
+      <a routerLink="/destinations" routerLinkActive="active" class="nav-link">Destinos</a>
+      <a routerLink="/packages" routerLinkActive="active" class="nav-link">Paquetes</a>
+      <a routerLink="/contact" routerLinkActive="active" class="nav-link">Contacto</a>
+    </nav>
+
+    <div class="header-ticker">
+      <span class="ticker-pulse"></span>
+      SYS.LOC // 35.6762 N, 139.6503 E
+    </div>
+
+    <div class="header-actions">
+      <a routerLink="/packages" class="btn btn-primary btn-sm btn-nav">Reservar Ahora</a>
+      <button class="hamburger-btn" (click)="toggleMobileMenu()" aria-label="Toggle menu" [class.open]="mobileMenuOpen()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-drawer-overlay" [class.active]="mobileMenuOpen()" (click)="closeMobileMenu()"></div>
+<div class="mobile-drawer glass-panel" [class.active]="mobileMenuOpen()">
+  <div class="drawer-header">
+    <div class="logo">
+      <span class="logo-icon">✈️</span>
+      <span class="logo-text text-gradient">Viajes</span>
+    </div>
+    <button class="close-btn" (click)="closeMobileMenu()" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="mobile-nav">
+    <a routerLink="/home" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">Inicio</a>
+    <a routerLink="/destinations" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">Destinos</a>
+    <a routerLink="/packages" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">Paquetes</a>
+    <a routerLink="/contact" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">Contacto</a>
+    <a routerLink="/packages" class="btn btn-primary" style="margin-top: 24px;" (click)="closeMobileMenu()">Reservar Ahora</a>
+  </nav>
+</div>
+
+<!-- Main content area -->
+<main class="app-main">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Footer -->
+<footer class="app-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <span class="logo-icon">✈️</span>
+        <span class="logo-text text-gradient">Viajes</span>
+      </div>
+      <p class="footer-desc">Explora el mundo con experiencias curadas a tu medida. Diseñamos viajes inolvidables con atención personalizada 24/7 y los mejores destinos del planeta.</p>
+    </div>
+    <div class="footer-links">
+      <h3>Navegación</h3>
+      <ul>
+        <li><a routerLink="/home">Inicio</a></li>
+        <li><a routerLink="/destinations">Destinos</a></li>
+        <li><a routerLink="/packages">Paquetes de Viaje</a></li>
+        <li><a routerLink="/contact">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h3>Contacto</h3>
+      <p>📍 Av. de la Libertad 456, Suite 8</p>
+      <p>📞 +1 (555) 234-5678</p>
+      <p>✉️ info&#64;viajesantigravedad.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Viajes Antigravedad. Todos los derechos reservados. Creado con ❤️ para viajeros intrépidos.</p>
+  </div>
+</footer>
